@@ -5,32 +5,33 @@ import java.io.IOException;
 
 public class Main {
     public static void main(String[] args) {
-       String nomeArquivo = "meuarquivo.txt";
-       String conteudo = "Emanuele Coêlho";
+       String fileName = "meuarquivo.txt";
+       String content = "Emanuele Coêlho";
 
-       escreverNoArquivo(nomeArquivo, conteudo);
+       writeToFile(fileName, content);
 
-       String conteudoLido = lerDoArquivo(nomeArquivo);
-       System.out.println("Conteúdo lido do arquivo: " + conteudoLido);
+       String conteudoLido = readFromFile(fileName);
+       System.out.println("Content read from the file: " + conteudoLido);
         
     }
-    public static void escreverNoArquivo(String nomeArquivo, String conteudo){
+    public static void writeToFile(String fileName, String content){
             try {
-                Path path = Paths.get(nomeArquivo);
-                Files.write(path, conteudo.getBytes());
-                System.out.println("Arquivo criado e texto escrito com sucesso!");
+                Path path = Paths.get(fileName);
+                Files.write(path, content.getBytes());
+                System.out.println("File created and text written successfully!");
                 
             } catch (IOException e) {
-                System.out.println("Erro ao escrever no arquivo " + e.getMessage());
+                System.out.println("Error writing to file " + e.getMessage());
             }
     }
-    public static String lerDoArquivo(String nomeArquivo){
+    public static String readFromFile(String fileName){
         try {
-            Path path = Paths.get(nomeArquivo);
+            Path path = Paths.get(fileName);
             byte[] bytes = Files.readAllBytes(path);
             return new String(bytes);
+
         } catch (IOException e) {
-            System.out.println("Erro ao ler o arquivo " + e.getMessage());
+            System.out.println("Error reading file " + e.getMessage());
             return "";
         }
     }
